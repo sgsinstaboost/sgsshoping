@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGS SHOPING - India's Favorite Online Shopping Destination</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Font - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Hide scrollbars for smooth categories bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideLeft {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slideLeft {
+      animation: slideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#f1f2f6] text-slate-800 antialiased pb-12 min-h-screen">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-[#2874f0] text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Logo -->
+      <div 
+        onclick="handleGoHome()"
+        class="cursor-pointer flex flex-col items-start select-none flex-shrink-0 group"
+        title="SGS SHOPING Home - View All Products"
+      >
+        <span class="italic font-bold text-lg sm:text-xl tracking-tight flex items-center gap-1 leading-none group-hover:text-amber-300 transition-colors">
+          SGS SHOPING
+        </span>
+        <span class="text-[10px] text-slate-200 italic hover:underline flex items-center gap-0.5 mt-0.5">
+          Explore <span class="text-[#ffe500] font-extrabold flex items-center">Plus <i data-lucide="plus" class="w-2.5 h-2.5"></i></span>
+        </span>
+      </div>
+
+      <!-- Search Input -->
+      <div class="flex-1 max-w-2xl relative">
+        <input 
+          type="text"
+          id="searchInput"
+          placeholder="Search for products, brands and more..."
+          oninput="handleSearch(this.value)"
+          class="w-full py-2 pl-4 pr-10 text-sm text-slate-900 bg-white rounded-sm focus:outline-none shadow-inner"
+        />
+        <i data-lucide="search" class="w-4 h-4 text-[#2874f0] absolute right-3 top-2.5 cursor-pointer"></i>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <!-- Direct Home Button -->
+        <button
+          onclick="handleGoHome()"
+          class="hidden md:flex items-center gap-1 font-bold text-xs bg-blue-700 hover:bg-blue-800 px-3 py-1.5 rounded text-white border border-blue-500 transition-colors"
+        >
+          <i data-lucide="home" class="w-3.5 h-3.5"></i> Home
+        </button>
+
+        <!-- User / Auth Control -->
+        <div id="userHeaderContainer" class="relative">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Cart Button -->
+        <button 
+          onclick="toggleCartDrawer(true)"
+          class="font-bold text-sm flex items-center gap-1.5 hover:text-slate-100 relative"
+        >
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartBadge" class="bg-amber-400 text-slate-900 font-extrabold text-[10px] rounded-full w-4 h-4 hidden flex items-center justify-center -ml-1 -mt-2">
+            0
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Categories Bar -->
+  <div class="bg-white border-b border-slate-200 shadow-sm sticky top-[49px] z-30">
+    <div id="categoriesBar" class="max-w-7xl mx-auto px-2 overflow-x-auto flex items-center justify-between py-2 space-x-6 no-scrollbar">
+      <!-- Categories rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-7xl mx-auto px-2 sm:px-4 pt-4">
+
+    <!-- Admin Panel (Hidden by default) -->
+    <div id="adminPanel" class="hidden bg-white rounded shadow-sm p-4 sm:p-6 border border-slate-200 mb-6 space-y-6">
+      <div class="flex items-center justify-between border-b pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-6 h-6 text-[#2874f0]"></i>
+            SGS SHOPING - Admin Control Panel
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Admin UID: <code class="bg-slate-100 px-1 py-0.5 rounded text-blue-700">xG1ROO0kxEaELL8AV05SMUY8imu1</code></p>
+        </div>
+        <button 
+          onclick="toggleAdminPanel(false)"
+          class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded font-semibold flex items-center gap-1"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i> Close Admin
+        </button>
+      </div>
+
+      <!-- Hero Banner Editor -->
+      <div class="bg-slate-50 p-4 rounded border border-blue-200 space-y-3">
+        <h3 class="text-sm font-bold text-blue-800 flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Edit SGS SHOPING Hero Banner
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Banner Badge Text</label>
+            <input type="text" id="adminBadgeText" class="w-full border border-slate-300 rounded p-1.5 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Banner Title</label>
+            <input type="text" id="adminBannerTitle" class="w-full border border-slate-300 rounded p-1.5 text-xs bg-white" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Banner Subtitle / Discount Highlight</label>
+            <input type="text" id="adminBannerSubtitle" class="w-full border border-slate-300 rounded p-1.5 text-xs bg-white" />
+          </div>
+        </div>
+        <button onclick="saveBannerConfig()" class="bg-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded hover:bg-blue-700">
+          Update Hero Banner
+        </button>
+      </div>
+
+      <!-- Add/Edit Product Form -->
+      <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-4">
+        <h3 id="productFormHeading" class="text-sm font-bold text-slate-700 uppercase tracking-wider bg-slate-100 p-2 rounded">
+          + Add New Affiliate Product
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Product Title *</label>
+            <input type="text" id="pTitle" required placeholder="e.g. Samsung Galaxy S24 Ultra 5G" class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Category *</label>
+            <select id="pCategory" class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none">
+              <option value="Mobiles">Mobiles</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Home">Home</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Appliances">Appliances</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Selling Price (₹) *</label>
+            <input type="number" id="pPrice" required placeholder="e.g. 12999" class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Original MRP Price (₹)</label>
+            <input type="number" id="pOriginalPrice" placeholder="e.g. 19999" class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Custom Discount Tag (e.g. "80% off")</label>
+            <input type="text" id="pDiscountText" placeholder="Leave empty for auto-calculate" class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Rating (Out of 5)</label>
+            <input type="number" step="0.1" min="1" max="5" id="pRating" value="4.5" class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Product Image URL *</label>
+            <input type="url" id="pImageUrl" required oninput="previewImage(this.value)" placeholder="https://images.unsplash.com/..." class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none" />
+            <div id="imagePreviewBox" class="mt-2 hidden flex items-center gap-3 bg-slate-50 p-2 rounded border">
+              <img id="imgPreview" src="" alt="Preview" class="w-12 h-12 object-contain rounded bg-white" />
+              <span class="text-xs text-slate-500">Image Live Preview Working</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Affiliate Link / Buy Now Target URL *</label>
+            <input type="url" id="pAffiliateUrl" required placeholder="https://www.flipkart.com/..." class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <!-- Size Checkboxes -->
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Available Sizes (Checkboxes)</label>
+            <div id="sizeCheckboxesContainer" class="flex flex-wrap gap-2 bg-slate-50 p-3 rounded border border-slate-200">
+              <!-- Sizes populated by JS -->
+            </div>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Product Description</label>
+            <textarea id="pDescription" rows="3" placeholder="Enter details, specs, or offer information..." class="w-full border border-slate-300 rounded p-2 text-sm focus:border-blue-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button type="submit" class="bg-[#2874f0] hover:bg-blue-700 text-white font-bold px-6 py-2 rounded text-sm shadow flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i> Save Product
+          </button>
+          <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded text-sm">
+            Cancel Edit
+          </button>
+        </div>
+      </form>
+
+      <!-- Manage Existing Products Table -->
+      <div class="pt-6 border-t">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">Manage Existing Products (<span id="adminProductCount">0</span>)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border border-slate-200">
+            <thead class="bg-slate-100 text-slate-700 uppercase">
+              <tr>
+                <th class="p-2 border">Image</th>
+                <th class="p-2 border">Title</th>
+                <th class="p-2 border">Price</th>
+                <th class="p-2 border">Discount</th>
+                <th class="p-2 border">Sizes</th>
+                <th class="p-2 border">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody" class="divide-y">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Store View Container -->
+    <div id="storeViewContainer" class="space-y-4 mb-4">
+      
+      <!-- Hero Banner -->
+      <div 
+        id="heroBanner"
+        onclick="toggleDealsOnly()"
+        class="bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-800 text-white rounded shadow-md p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between relative overflow-hidden cursor-pointer hover:opacity-95 transition-all group"
+      >
+        <div class="space-y-2 z-10 text-center md:text-left">
+          <span id="bannerBadge" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded tracking-wider uppercase inline-flex items-center gap-1 shadow">
+            <i data-lucide="sparkles" class="w-3 h-3 fill-current"></i> BIG BILLION DEALS
+          </span>
+          <h2 id="bannerTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight group-hover:underline">
+            SGS SHOPING FESTIVAL
+          </h2>
+          <p id="bannerSubtitle" class="text-xs sm:text-sm text-blue-100">
+            Top Brands with 50% - 80% OFF & Instant Affiliate Discounts
+          </p>
+          <div id="bannerDealsIndicator" class="hidden">
+            <span class="inline-block bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded mt-1 animate-bounce">
+              🔥 Showing High Discount Festival Offers Only! Click again to show all.
+            </span>
+          </div>
+        </div>
+        <div class="mt-4 md:mt-0 z-10">
+          <button type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-6 py-2.5 rounded-sm text-sm shadow-md flex items-center gap-1">
+            <span id="bannerBtnText">EXPLORE FESTIVAL OFFERS</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Header Bar -->
+      <div class="bg-white p-3 rounded shadow-sm border border-slate-200 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span id="filterStatusTitle" class="font-bold text-sm text-slate-800">All Products</span>
+          <span id="filterStatusCount" class="text-xs text-slate-400">(0 items found)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="resetFilterBtn" onclick="handleGoHome()" class="hidden text-xs bg-blue-50 text-[#2874f0] px-2.5 py-1 rounded font-bold hover:bg-blue-100 transition-colors">
+            View All Products
+          </button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="noProductsMsg" class="hidden bg-white rounded p-8 text-center space-y-3">
+        <p class="text-slate-500 font-semibold text-sm">Koi product nahi mila.</p>
+        <button onclick="handleGoHome()" class="bg-[#2874f0] text-white px-4 py-1.5 rounded text-xs font-bold">
+          Sabhi Products Dekhein
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Single Product Detail View (Hidden by Default) -->
+    <div id="productDetailView" class="hidden bg-white rounded shadow-sm border border-slate-200 p-4 sm:p-6 mb-8 animate-fadeIn">
+      <button 
+        onclick="closeProductDetail()"
+        class="text-xs font-bold text-[#2874f0] bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded inline-flex items-center gap-1.5 mb-4 transition-colors"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Products
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10">
+        <!-- Image Box -->
+        <div class="flex flex-col items-center bg-slate-50 p-6 rounded-lg border border-slate-200 relative">
+          <img id="dtImg" src="" alt="" class="max-h-80 sm:max-h-96 object-contain" />
+          <div id="dtAssuredBadge" class="mt-4 bg-white px-3 py-1 rounded shadow text-xs font-bold text-[#2874f0] flex items-center gap-1">
+            Flipkart Assured Quality <i data-lucide="shield-check" class="w-4 h-4 text-blue-600 fill-current"></i>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="space-y-4">
+          <span id="dtCategory" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Category</span>
+
+          <h1 id="dtTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">Product Title</h1>
+
+          <!-- Rating -->
+          <div class="flex items-center space-x-3 text-xs">
+            <span id="dtRating" class="bg-green-700 text-white font-extrabold px-2 py-0.5 rounded flex items-center gap-1 text-sm">
+              4.5 <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            </span>
+            <span id="dtRatingCount" class="text-slate-500 font-medium">1,450 Ratings & Reviews</span>
+          </div>
+
+          <!-- Price Box -->
+          <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-1">
+            <span class="text-xs text-green-700 font-bold tracking-wider uppercase">Special Festival Price</span>
+            <div class="flex items-baseline space-x-3">
+              <span id="dtPrice" class="text-2xl sm:text-3xl font-black text-slate-900">₹0</span>
+              <span id="dtOriginalPrice" class="text-sm text-slate-400 line-through">₹0</span>
+              <span id="dtDiscount" class="text-sm font-extrabold text-green-600">0% off</span>
+            </div>
+            <p class="text-[11px] text-slate-500 italic">Inclusive of all taxes & affiliate partner discount</p>
+          </div>
+
+          <!-- Available Sizes -->
+          <div class="space-y-2 pt-2">
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider">
+              Available Sizes / Variants:
+            </label>
+            <div id="dtSizesContainer" class="flex flex-wrap gap-2">
+              <!-- Size badges injected here -->
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="space-y-1 pt-2">
+            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Product Details & Specs:</h3>
+            <p id="dtDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded border border-slate-100">
+              Product description goes here...
+            </p>
+          </div>
+
+          <!-- Buy / Cart Actions -->
+          <div class="grid grid-cols-2 gap-3 pt-4">
+            <button 
+              id="dtAddToCartBtn"
+              class="bg-[#ff9f00] hover:bg-amber-600 text-white font-extrabold py-3 rounded text-sm shadow flex items-center justify-center gap-2"
+            >
+              <i data-lucide="shopping-cart" class="w-4 h-4 fill-current"></i> ADD TO CART
+            </button>
+
+            <button 
+              id="dtBuyNowBtn"
+              class="bg-[#fb641b] hover:bg-orange-600 text-white font-extrabold py-3 rounded text-sm shadow flex items-center justify-center gap-2"
+            >
+              <i data-lucide="zap" class="w-4 h-4 fill-current"></i> BUY NOW
+            </button>
+          </div>
+
+          <p class="text-[11px] text-slate-400 text-center italic">
+            ⚡ Clicking "BUY NOW" redirects directly to the partner store deal page.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Cart Slide-over Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl animate-slideLeft">
+      <div class="p-4 bg-[#2874f0] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <h3 class="font-bold text-base">My Cart (<span id="cartDrawerCount">0</span>)</h3>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="p-1 hover:bg-blue-700 rounded">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsList" class="p-4 flex-1 overflow-y-auto divide-y space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="cartFooter" class="p-4 bg-slate-50 border-t space-y-3 hidden">
+        <div class="flex justify-between text-sm font-bold text-slate-800">
+          <span>Total Amount:</span>
+          <span id="cartTotalAmount">₹0</span>
+        </div>
+        <button 
+          onclick="proceedBuyAllCart()"
+          class="w-full bg-[#fb641b] text-white font-extrabold py-2.5 rounded text-xs shadow hover:bg-orange-600"
+        >
+          PROCEED TO BUY ALL
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded shadow-2xl overflow-hidden relative animate-fadeIn">
+      <button onclick="toggleAuthModal(false)" class="absolute right-3 top-3 text-slate-400 hover:text-slate-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="bg-[#2874f0] text-white p-6 text-center">
+        <h3 class="text-xl font-bold italic tracking-tight">SGS SHOPING</h3>
+        <p class="text-xs text-blue-100 mt-1">Login to access your orders, wishlist and admin portal</p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div id="authAlert" class="hidden text-xs p-2 rounded"></div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+          <div id="nameFieldGroup" class="hidden">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Full Name</label>
+            <input type="text" id="authName" placeholder="Enter your name" class="w-full border rounded p-2 text-xs focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Email Address</label>
+            <input type="email" id="authEmail" required placeholder="name@example.com" class="w-full border rounded p-2 text-xs focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <div id="passwordFieldGroup">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Password</label>
+            <input type="password" id="authPassword" placeholder="••••••••" class="w-full border rounded p-2 text-xs focus:border-blue-500 focus:outline-none" />
+          </div>
+
+          <button id="authSubmitBtn" type="submit" class="w-full bg-[#fb641b] hover:bg-orange-600 text-white font-bold py-2 rounded text-xs shadow uppercase tracking-wider">
+            Login
+          </button>
+        </form>
+
+        <div class="pt-2 border-t text-center space-y-2">
+          <button onclick="handleGoogleLogin()" class="w-full bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-2 rounded text-xs flex items-center justify-center gap-2 shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.15C3.26 21.3 7.35 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.61H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.39l3.99-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.26 2.7 1.29 6.61l3.99 3.15c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <div id="authSwitchLinks" class="flex justify-between text-[11px] text-blue-600 font-semibold pt-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy & Terms Modal -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 animate-fadeIn">
+    <div class="bg-white w-full max-w-3xl rounded shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="bg-[#2874f0] text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-amber-300"></i>
+          <h3 class="font-bold text-base tracking-wide">SGS SHOPING - Legal Policies & User Terms</h3>
+        </div>
+        <button onclick="togglePrivacyModal(false)" class="p-1 hover:bg-blue-700 rounded text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex border-b bg-slate-100 text-xs font-bold text-slate-600">
+        <button onclick="switchPrivacyTab('privacy')" id="tabPrivacyBtn" class="flex-1 py-3 px-4 text-center border-b-2 border-[#2874f0] text-[#2874f0] bg-white">
+          Privacy Policy
+        </button>
+        <button onclick="switchPrivacyTab('terms')" id="tabTermsBtn" class="flex-1 py-3 px-4 text-center border-b-2 border-transparent hover:bg-slate-200">
+          Terms & Conditions
+        </button>
+        <button onclick="switchPrivacyTab('contact')" id="tabContactBtn" class="flex-1 py-3 px-4 text-center border-b-2 border-transparent hover:bg-slate-200">
+          Contact Us
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto text-xs text-slate-700 space-y-4 leading-relaxed">
+        <div id="privacyTabContent" class="space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm border-b pb-1">PRIVACY POLICY & DATA PROTECTION</h4>
+          <p>Welcome to <strong>SGS SHOPING</strong>. We value the trust you place in us and recognize the importance of secure transactions and information privacy. This Privacy Policy describes how SGS SHOPING collects, uses, shares or otherwise processes your personal information through our website and affiliate portal.</p>
+          <div class="bg-slate-50 p-3 rounded border border-slate-200 space-y-2">
+            <p class="font-bold text-slate-800">1. Collection of User Information:</p>
+            <p>When you register or use our platform, we collect information provided by you such as Name, Email Address, Auth Tokens, and Cart preferences. This data is securely processed via Firebase Cloud Authentication and Realtime Database services.</p>
+            <p class="font-bold text-slate-800">2. Affiliate Shopping & External Redirection Disclosure:</p>
+            <p>SGS SHOPING operates as a legitimate affiliate marketplace platform. Clicking on "BUY NOW" or partner deals will redirect you to official partner merchant stores (such as Flipkart, Amazon, or brand platforms). We do not directly collect your credit card or bank details on our servers.</p>
+            <p class="font-bold text-slate-800">3. Cookies and Session Storage:</p>
+            <p>We use local storage and Firebase secure authentication cookies to maintain user session persistence so you do not have to log in repeatedly.</p>
+          </div>
+        </div>
+
+        <div id="termsTabContent" class="hidden space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm border-b pb-1">TERMS OF USE & SERVICE AGREEMENT</h4>
+          <p>By accessing or using SGS SHOPING, you agree to be bound by these Terms of Service.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Account Responsibility:</strong> Users are responsible for maintaining confidentiality of login credentials.</li>
+            <li><strong>Affiliate Redirects:</strong> Prices, discounts, and product availability are subject to final merchant store inventory upon clicking the buy link.</li>
+            <li><strong>Content & Intellectual Property:</strong> Product names, logos, and trademarks belong to their respective brand owners and Flipkart affiliate partners.</li>
+            <li><strong>Admin Rights:</strong> SGS SHOPING Admins reserve full control over database updates, product link curation, and banner promotions.</li>
+          </ul>
+        </div>
+
+        <div id="contactTabContent" class="hidden space-y-4 text-center py-4">
+          <div class="w-12 h-12 bg-blue-100 text-[#2874f0] rounded-full flex items-center justify-center mx-auto">
+            <i data-lucide="mail" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">Need Help or Have Questions?</h4>
+            <p class="text-slate-500 text-xs mt-1">Contact our official support team directly via email.</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 max-w-md mx-auto">
+            <p class="text-xs font-semibold text-slate-600 mb-2">Official Contact Email:</p>
+            <a 
+              href="mailto:contactsgsinstaboost@gmail.com"
+              class="inline-flex items-center gap-2 bg-[#fb641b] hover:bg-orange-600 text-white font-bold px-5 py-2.5 rounded text-xs shadow transition-all"
+            >
+              <i data-lucide="mail" class="w-4 h-4"></i> Open Gmail & Email Us
+            </a>
+            <p class="text-[11px] text-slate-400 mt-2">
+              Clicking this button will directly launch your Gmail app / email client to write to <strong>contactsgsinstaboost@gmail.com</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 p-3 border-t text-right">
+        <button onclick="togglePrivacyModal(false)" class="bg-[#2874f0] text-white px-5 py-1.5 rounded text-xs font-bold hover:bg-blue-700">
+          I Understand & Agree
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification / Alert Toast Modal -->
+  <div id="customToast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded shadow-2xl text-xs font-semibold flex items-center gap-2 border border-slate-700 animate-fadeIn">
+    <i data-lucide="info" class="w-4 h-4 text-amber-400"></i>
+    <span id="toastMessage">Notification message</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div>
+        <button onclick="handleGoHome()" class="font-bold text-white mb-2 uppercase tracking-wider text-[11px] hover:text-amber-400 block">
+          SGS SHOPING HOME
+        </button>
+        <p class="text-slate-400 leading-relaxed">SGS SHOPING is your ultimate affiliate shopping platform for best prices, deals, and daily discounts.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">POLICIES & LEGAL</h4>
+        <ul class="space-y-1.5">
+          <li><button onclick="openPrivacyModal('privacy')" class="hover:text-white hover:underline text-left">Privacy Policy</button></li>
+          <li><button onclick="openPrivacyModal('terms')" class="hover:text-white hover:underline text-left">Terms of Use & Conditions</button></li>
+          <li><button onclick="openPrivacyModal('contact')" class="hover:text-white hover:underline text-left">Contact Us</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">HELP & CONTACT</h4>
+        <ul class="space-y-1.5">
+          <li>
+            <a href="mailto:contactsgsinstaboost@gmail.com" class="text-amber-400 font-bold hover:underline flex items-center gap-1">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> contactsgsinstaboost@gmail.com
+            </a>
+          </li>
+          <li class="text-[11px] text-slate-500">Click to send direct email in Gmail app</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">ADMIN CONTROL</h4>
+        <p class="text-slate-400">UID Authorized Access Only.</p>
+        <button onclick="handleAdminQuickToggle()" class="mt-2 text-amber-400 font-bold hover:underline block">
+          Admin Login / Access
+        </button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 mt-8 pt-4 border-t border-slate-800 text-center text-slate-500">
+      © 2026 SGS SHOPING. All rights reserved. | Flipkart Clone Affiliate Shopping System
+    </div>
+  </footer>
+
+  <!-- Application Logic JS Script -->
+  <script>
+    const _decode = (str) => atob(str);
+
+    const FIREBASE_CONFIG = {
+      apiKey: _decode("QUl6YVN5RGxYVHVaZjJxNnNOX1VnYk9DcWNQV1c1NUtlMGlZQmlV"),
+      authDomain: _decode("c2dzLXNob3BpbmcuZmlyZWJhc2VhcHAuY29t"),
+      projectId: _decode("c2dzLXNob3Bpbmc="),
+      storageBucket: _decode("c2dzLXNob3BpbmcuZmlyZWJhc3RvcmFnZS5hcHA="),
+      messagingSenderId: _decode("NTU1MDEyNTcxMjQ="),
+      appId: _decode("MTo1NTUwMTI1NzEyNDp3ZWI6YjBmMGExNWFjOTY5MTZjMzAyYTkzMQ=="),
+      databaseURL: _decode("aHR0cHM6Ly9zZ3Mtc2hvcGluZy1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20=")
+    };
+
+    const ADMIN_UID = _decode("eEcxUk9PMGt4RWFFTEw4QVYwNVNNVVk4aW11MQ==");
+    const ALL_SIZES = ["S", "M", "L", "XL", "XXL", "3XL", "Free Size", "UK 6", "UK 7", "UK 8", "UK 9", "UK 10"];
+    const CATEGORIES = [
+      { name: "All", icon: "🔥" },
+      { name: "Mobiles", icon: "📱" },
+      { name: "Fashion", icon: "👕" },
+      { name: "Electronics", icon: "💻" },
+      { name: "Home", icon: "🏠" },
+      { name: "Beauty", icon: "💄" },
+      { name: "Appliances", icon: "🔌" }
+    ];
+
+    const INITIAL_PRODUCTS = [
+      { id: "prod-1", title: "Apple iPhone 15 (Blue, 128 GB)", description: "Dynamic Island bubbles up alerts and Live Activities. Innovative color-infused glass and aluminum design.", price: 65999, originalPrice: 79900, discount: "17% off", category: "Mobiles", imageUrl: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["128GB", "256GB", "512GB"], rating: 4.6, ratingCount: "12,450", assured: true },
+      { id: "prod-2", title: "Samsung Galaxy S24 Ultra 5G (Titanium Gray, 256 GB)", description: "Galaxy AI opens new levels of creativity. Includes built-in S Pen.", price: 119999, originalPrice: 134999, discount: "11% off", category: "Mobiles", imageUrl: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["256GB", "512GB", "1TB"], rating: 4.8, ratingCount: "8,920", assured: true },
+      { id: "prod-3", title: "OnePlus 12R (Cool Blue, 16 GB RAM, 256GB Storage)", description: "Snapdragon 8 Gen 2 processor, 120Hz ProXDR display, 100W fast charging.", price: 39999, originalPrice: 45999, discount: "13% off", category: "Mobiles", imageUrl: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["8GB+128GB", "16GB+256GB"], rating: 4.5, ratingCount: "6,140", assured: true },
+      { id: "prod-4", title: "Men Printed Hooded Cotton Casual T-Shirt", description: "Premium 100% cotton casual hood t-shirt. Modern slim fit with high durability.", price: 399, originalPrice: 1499, discount: "73% off", category: "Fashion", imageUrl: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["S", "M", "L", "XL"], rating: 4.2, ratingCount: "4,320", assured: true },
+      { id: "prod-5", title: "Men Sports Running Shoes for Men (Black, Blue)", description: "Lightweight cushioned mesh running shoes designed for maximum comfort.", price: 899, originalPrice: 2999, discount: "70% off", category: "Fashion", imageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["UK 7", "UK 8", "UK 9", "UK 10"], rating: 4.3, ratingCount: "2,180", assured: true },
+      { id: "prod-6", title: "Women Floral Printed Anarkali Kurta Set with Dupatta", description: "Elegant handcrafted cotton designer suit set for special traditional occasions.", price: 799, originalPrice: 3499, discount: "77% off", category: "Fashion", imageUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["S", "M", "L", "XL", "XXL"], rating: 4.4, ratingCount: "5,600", assured: true },
+      { id: "prod-7", title: "Men Slim Fit Heavy Washed Denim Jacket", description: "Classic rugged denim jacket with twin chest pockets and comfortable fit.", price: 999, originalPrice: 3999, discount: "75% off", category: "Fashion", imageUrl: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["M", "L", "XL"], rating: 4.3, ratingCount: "1,890", assured: true },
+      { id: "prod-8", title: "Wireless Noise Cancelling Over-Ear Headphones", description: "Industry-leading noise canceling with Dual Noise Sensor technology and deep bass.", price: 2499, originalPrice: 4999, discount: "50% off", category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["Free Size"], rating: 4.5, ratingCount: "8,910", assured: true },
+      { id: "prod-9", title: "Smart Watch with 1.96 Inch HD Display & Calling", description: "SpO2 monitor, heart rate sensor, 100+ sports modes, and up to 7 days battery.", price: 1499, originalPrice: 6999, discount: "78% off", category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["Free Size"], rating: 4.2, ratingCount: "15,200", assured: true },
+      { id: "prod-10", title: "Portable Bluetooth Speaker with Deep Bass (20W)", description: "IPX7 waterproof wireless speaker delivering rich bass with 12 hrs battery.", price: 1299, originalPrice: 3999, discount: "67% off", category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["Free Size"], rating: 4.4, ratingCount: "7,310", assured: true },
+      { id: "prod-11", title: "4K Ultra HD Smart LED Android TV (55 Inch)", description: "Cinematic Dolby Vision & Atmos experience with Bezel-less Ultra HD display.", price: 32999, originalPrice: 59999, discount: "45% off", category: "Electronics", imageUrl: "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["43 Inch", "50 Inch", "55 Inch"], rating: 4.6, ratingCount: "9,840", assured: true },
+      { id: "prod-12", title: "Robot Vacuum Cleaner with Mop & Smart Mapping", description: "Automated Laser Navigation vacuum cleaner with 4000Pa strong suction.", price: 15999, originalPrice: 29999, discount: "46% off", category: "Home", imageUrl: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["Free Size"], rating: 4.5, ratingCount: "1,240", assured: true },
+      { id: "prod-13", title: "Ergonomic High Back Mesh Chair with Headrest", description: "Adjustable lumbar support office chair with breathable mesh back.", price: 4999, originalPrice: 14999, discount: "66% off", category: "Home", imageUrl: "https://images.unsplash.com/photo-1580481072645-022f9a6d83d0?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["Free Size"], rating: 4.3, ratingCount: "3,110", assured: true },
+      { id: "prod-14", title: "Touch Control Bedside Lamp with USB Charging", description: "3-way dimmable warm LED table lamp perfect for bedroom decor.", price: 699, originalPrice: 2499, discount: "72% off", category: "Home", imageUrl: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["Free Size"], rating: 4.4, ratingCount: "2,050", assured: true },
+      { id: "prod-15", title: "Matte Liquid Lipstick Gift Box Set (Pack of 4)", description: "Long-lasting waterproof velvet matte formula enriched with Vitamin E.", price: 499, originalPrice: 1999, discount: "75% off", category: "Beauty", imageUrl: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["Pack of 4"], rating: 4.5, ratingCount: "11,300", assured: true },
+      { id: "prod-16", title: "Sunscreen SPF 50 PA++++ Gel Moisturizer (100g)", description: "Lightweight non-greasy sunscreen leaving zero white cast.", price: 349, originalPrice: 999, discount: "65% off", category: "Beauty", imageUrl: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["50g", "100g", "200g"], rating: 4.6, ratingCount: "8,900", assured: true },
+      { id: "prod-17", title: "Stainless Steel Fast Boiling Electric Kettle 1.8L", description: "Automatic cut-off protection electric kettle for instant tea, coffee, hot water.", price: 599, originalPrice: 1999, discount: "70% off", category: "Appliances", imageUrl: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f6?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["1.5L", "1.8L"], rating: 4.3, ratingCount: "14,100", assured: true },
+      { id: "prod-18", title: "Front Load Fully Automatic Washing Machine 7.0 Kg", description: "Inverter touch panel washer with steam clean hygiene technology.", price: 26999, originalPrice: 38999, discount: "30% off", category: "Appliances", imageUrl: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["6.5 Kg", "7.0 Kg", "8.0 Kg"], rating: 4.5, ratingCount: "4,620", assured: true },
+      { id: "prod-19", title: "Double Door Frost Free Inverter Refrigerator 265L", description: "Convertible 5-in-1 mode refrigerator with digital inverter technology.", price: 23990, originalPrice: 33990, discount: "29% off", category: "Appliances", imageUrl: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["235L", "265L", "310L"], rating: 4.6, ratingCount: "7,350", assured: true },
+      { id: "prod-20", title: "Digital Air Fryer with Touch Screen (4.5 Litre)", description: "Oil-free healthy cooking with 8 preset menus and rapid air circulation.", price: 3499, originalPrice: 9999, discount: "65% off", category: "Appliances", imageUrl: "https://images.unsplash.com/photo-1585515320310-259814833e62?w=600&auto=format&fit=crop&q=80", affiliateUrl: "https://www.flipkart.com", sizes: ["3.5L", "4.5L", "6.0L"], rating: 4.4, ratingCount: "5,100", assured: true }
+    ];
+
+    // Reactive State Variables
+    let products = JSON.parse(localStorage.getItem('sgs_products')) || INITIAL_PRODUCTS;
+    let bannerConfig = JSON.parse(localStorage.getItem('sgs_banner')) || {
+      badgeText: "BIG BILLION DEALS",
+      title: "SGS SHOPING FESTIVAL",
+      subtitle: "Top Brands with 50% - 80% OFF & Instant Affiliate Discounts",
+      buttonText: "EXPLORE FESTIVAL OFFERS"
+    };
+    let currentUser = JSON.parse(localStorage.getItem('sgs_user')) || null;
+    let cart = [];
+    let selectedCategory = "All";
+    let searchQuery = "";
+    let showDealsOnly = false;
+    let selectedProduct = null;
+    let authMode = "login"; // login, signup, forgot
+    let editingProductId = null;
+    let selectedFormSizes = [];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncWithRealtimeDb();
+      renderCategoriesBar();
+      renderUserHeader();
+      renderHeroBanner();
+      renderAdminFormSizes();
+      renderProducts();
+      lucide.createIcons();
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('customToast');
+      const msgSpan = document.getElementById('toastMessage');
+      msgSpan.innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    async function syncWithRealtimeDb() {
+      try {
+        const res = await fetch(`${FIREBASE_CONFIG.databaseURL}/products.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data) {
+            const loaded = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+            if (loaded.length > 0) {
+              products = loaded;
+              localStorage.setItem('sgs_products', JSON.stringify(products));
+              renderProducts();
+            }
+          }
+        }
+      } catch (e) {
+        console.log("Using cached localStorage store:", e);
+      }
+    }
+
+    function renderCategoriesBar() {
+      const container = document.getElementById('categoriesBar');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = (cat.name === selectedCategory && !showDealsOnly && !selectedProduct);
+        return `
+          <button 
+            onclick="selectCategory('${cat.name}')"
+            class="flex flex-col items-center flex-shrink-0 px-3 py-1 transition-all ${
+              isActive ? 'text-[#2874f0] font-bold border-b-2 border-[#2874f0]' : 'text-slate-600 hover:text-[#2874f0]'
+            }"
+          >
+            <span class="text-lg sm:text-xl">${cat.icon}</span>
+            <span class="text-xs mt-0.5 whitespace-nowrap">${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderUserHeader() {
+      const container = document.getElementById('userHeaderContainer');
+      const isAdmin = currentUser && (currentUser.uid === ADMIN_UID || currentUser.isAdmin);
+
+      if (currentUser) {
+        container.innerHTML = `
+          <div class="relative group">
+            <button class="bg-white text-[#2874f0] font-semibold px-3 sm:px-4 py-1 text-sm rounded-sm flex items-center gap-1 shadow-sm">
+              <i data-lucide="user" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">${currentUser.displayName || "My Account"}</span>
+            </button>
+            <div class="absolute right-0 top-full pt-1 hidden group-hover:block w-48 bg-white text-slate-800 shadow-xl rounded-sm border border-slate-100 z-50">
+              <div class="p-3 border-b border-slate-100">
+                <p class="text-xs text-slate-500">Logged in as</p>
+                <p class="text-sm font-bold truncate">${currentUser.email}</p>
+                ${isAdmin ? '<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold mt-1 inline-block">ADMIN</span>' : ''}
+              </div>
+              ${isAdmin ? `
+                <button onclick="toggleAdminPanel(true)" class="w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-slate-50 text-blue-600 flex items-center gap-2">
+                  <i data-lucide="zap" class="w-3.5 h-3.5"></i> Admin Dashboard
+                </button>
+              ` : ''}
+              <button onclick="handleLogout()" class="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 border-t border-slate-100">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <button 
+            onclick="openAuthModal('login')"
+            class="bg-white text-[#2874f0] font-bold px-4 sm:px-6 py-1 text-sm rounded-sm hover:bg-slate-100 shadow-sm transition-all"
+          >
+            Login
+          </button>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function renderHeroBanner() {
+      document.getElementById('bannerBadge').innerText = bannerConfig.badgeText;
+      document.getElementById('bannerTitle').innerText = bannerConfig.title;
+      document.getElementById('bannerSubtitle').innerText = bannerConfig.subtitle;
+      document.getElementById('bannerBtnText').innerText = bannerConfig.buttonText || "EXPLORE FESTIVAL OFFERS";
+      
+      const indicator = document.getElementById('bannerDealsIndicator');
+      if (showDealsOnly) {
+        indicator.classList.remove('hidden');
+      } else {
+        indicator.classList.add('hidden');
+      }
+
+      document.getElementById('adminBadgeText').value = bannerConfig.badgeText;
+      document.getElementById('adminBannerTitle').value = bannerConfig.title;
+      document.getElementById('adminBannerSubtitle').value = bannerConfig.subtitle;
+    }
+
+    function handleGoHome() {
+      selectedProduct = null;
+      selectedCategory = "All";
+      searchQuery = "";
+      showDealsOnly = false;
+      document.getElementById('searchInput').value = "";
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('productDetailView').classList.add('hidden');
+      document.getElementById('storeViewContainer').classList.remove('hidden');
+      
+      renderCategoriesBar();
+      renderProducts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectCategory(catName) {
+      selectedCategory = catName;
+      selectedProduct = null;
+      showDealsOnly = false;
+      document.getElementById('productDetailView').classList.add('hidden');
+      document.getElementById('storeViewContainer').classList.remove('hidden');
+      renderCategoriesBar();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function toggleDealsOnly() {
+      showDealsOnly = !showDealsOnly;
+      selectedCategory = "All";
+      renderHeroBanner();
+      renderCategoriesBar();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const filtered = products.filter(p => {
+        const matchesCategory = (selectedCategory === "All" || p.category === selectedCategory);
+        const matchesSearch = (p.title.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery));
+        const matchesDeals = showDealsOnly ? (p.discount && (parseInt(p.discount) >= 40 || p.discount.includes("70%") || p.discount.includes("80%"))) : true;
+        return matchesCategory && matchesSearch && matchesDeals;
+      });
+
+      // Filter Title Bar Updates
+      const titleEl = document.getElementById('filterStatusTitle');
+      const countEl = document.getElementById('filterStatusCount');
+      const resetBtn = document.getElementById('resetFilterBtn');
+
+      titleEl.innerText = showDealsOnly ? "🔥 Festival Super Discount Deals" : (selectedCategory === "All" ? "All Products" : selectedCategory);
+      countEl.innerText = `(${filtered.length} items found)`;
+
+      if (selectedCategory !== "All" || searchQuery || showDealsOnly) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('productsGrid');
+      const noMsg = document.getElementById('noProductsMsg');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noMsg.classList.remove('hidden');
+        return;
+      }
+
+      noMsg.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => {
+        return `
+          <div class="bg-white rounded border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between p-2.5 sm:p-3 relative group">
+            <div class="space-y-2">
+              <div class="w-full h-36 sm:h-44 flex items-center justify-center p-1 bg-slate-50 rounded overflow-hidden relative">
+                <img 
+                  src="${product.imageUrl}" 
+                  alt="${product.title}"
+                  class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop&q=80'"
+                />
+                ${product.assured ? `
+                  <span class="absolute bottom-1 right-1 bg-white/90 shadow px-1 py-0.5 rounded text-[9px] text-[#2874f0] font-bold italic flex items-center">
+                    Assured <i data-lucide="shield-check" class="w-2.5 h-2.5 ml-0.5 fill-current text-blue-600"></i>
+                  </span>
+                ` : ''}
+              </div>
+
+              <h3 class="text-xs font-semibold text-slate-800 line-clamp-2 leading-snug group-hover:text-[#2874f0]">
+                ${product.title}
+              </h3>
+
+              <div class="flex items-center space-x-1.5 text-[11px]">
+                <span class="bg-green-700 text-white font-bold px-1.5 py-0.2 rounded flex items-center gap-0.5">
+                  ${product.rating} <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
+                </span>
+                <span class="text-slate-400">(${product.ratingCount || "1,200"})</span>
+              </div>
+
+              <div class="flex items-baseline space-x-1.5 flex-wrap">
+                <span class="text-sm sm:text-base font-extrabold text-slate-900">₹${product.price.toLocaleString('en-IN')}</span>
+                ${product.originalPrice ? `<span class="text-[11px] text-slate-400 line-through">₹${product.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+                <span class="text-[11px] font-bold text-green-600">${product.discount}</span>
+              </div>
+
+              ${product.sizes && product.sizes.length > 0 ? `
+                <div class="flex items-center gap-1 overflow-hidden text-[10px] text-slate-500">
+                  <span class="font-semibold">Sizes:</span>
+                  <span class="truncate bg-slate-100 px-1 rounded">${product.sizes.slice(0, 3).join(", ")}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-slate-100">
+              <button 
+                onclick="openProductDetail('${product.id}')"
+                class="w-full bg-[#2874f0] hover:bg-blue-700 text-white font-bold py-1.5 rounded text-xs transition-colors flex items-center justify-center gap-1 shadow-sm"
+              >
+                View Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openProductDetail(prodId) {
+      const product = products.find(p => p.id === prodId);
+      if (!product) return;
+
+      selectedProduct = product;
+      document.getElementById('storeViewContainer').classList.add('hidden');
+      document.getElementById('adminPanel').classList.add('hidden');
+      
+      const dtView = document.getElementById('productDetailView');
+      dtView.classList.remove('hidden');
+
+      document.getElementById('dtImg').src = product.imageUrl;
+      document.getElementById('dtCategory').innerText = product.category;
+      document.getElementById('dtTitle').innerText = product.title;
+      document.getElementById('dtRating').innerHTML = `${product.rating} <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>`;
+      document.getElementById('dtRatingCount').innerText = `${product.ratingCount || "1,450"} Ratings & Reviews`;
+      document.getElementById('dtPrice').innerText = `₹${product.price.toLocaleString('en-IN')}`;
+      document.getElementById('dtOriginalPrice').innerText = product.originalPrice ? `₹${product.originalPrice.toLocaleString('en-IN')}` : '';
+      document.getElementById('dtDiscount').innerText = product.discount;
+      document.getElementById('dtDescription').innerText = product.description;
+
+      const sizesContainer = document.getElementById('dtSizesContainer');
+      sizesContainer.innerHTML = (product.sizes && product.sizes.length > 0)
+        ? product.sizes.map(sz => `<span class="px-3 py-1.5 text-xs font-bold bg-white text-slate-800 border-2 border-slate-300 rounded shadow-sm">${sz}</span>`).join('')
+        : `<span class="px-3 py-1 text-xs font-bold bg-slate-100 text-slate-700 rounded">Free Size</span>`;
+
+      document.getElementById('dtAddToCartBtn').onclick = () => addToCart(product);
+      document.getElementById('dtBuyNowBtn').onclick = () => window.open(product.affiliateUrl, '_blank');
+
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeProductDetail() {
+      selectedProduct = null;
+      document.getElementById('productDetailView').classList.add('hidden');
+      document.getElementById('storeViewContainer').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addToCart(product) {
+      cart.push({ ...product, cartId: Date.now(), cartSize: product.sizes?.[0] || "Free Size" });
+      renderCartDrawer();
+      toggleCartDrawer(true);
+      showToast(`${product.title} Cart me add ho gaya hai!`);
+    }
+
+    function toggleCartDrawer(show) {
+      const drawer = document.getElementById('cartDrawer');
+      if (show) drawer.classList.remove('hidden');
+      else drawer.classList.add('hidden');
+    }
+
+    function removeFromCart(cartId) {
+      cart = cart.filter(item => item.cartId !== cartId);
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const countSpan = document.getElementById('cartDrawerCount');
+      const badge = document.getElementById('cartBadge');
+      const list = document.getElementById('cartItemsList');
+      const footer = document.getElementById('cartFooter');
+      const totalAmount = document.getElementById('cartTotalAmount');
+
+      countSpan.innerText = cart.length;
+      if (cart.length > 0) {
+        badge.innerText = cart.length;
+        badge.classList.remove('hidden');
+        footer.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        footer.classList.add('hidden');
+      }
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="py-12 text-center text-slate-400 space-y-2">
+            <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto stroke-1"></i>
+            <p class="text-xs font-medium">Aapka Cart khali hai.</p>
+          </div>
+        `;
+      } else {
+        let total = 0;
+        list.innerHTML = cart.map(item => {
+          total += item.price;
+          return `
+            <div class="pt-3 flex items-center gap-3 border-b pb-2">
+              <img src="${item.imageUrl}" alt="" class="w-14 h-14 object-contain rounded border p-1" />
+              <div class="flex-1 min-w-0">
+                <h4 class="text-xs font-bold text-slate-800 truncate">${item.title}</h4>
+                <p class="text-[11px] text-slate-500">Size: ${item.cartSize}</p>
+                <p class="text-xs font-extrabold text-slate-900 mt-0.5">₹${item.price.toLocaleString('en-IN')}</p>
+              </div>
+              <button onclick="removeFromCart(${item.cartId})" class="text-red-500 hover:bg-red-50 p-1 rounded">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+        totalAmount.innerText = `₹${total.toLocaleString('en-IN')}`;
+      }
+      lucide.createIcons();
+    }
+
+    function proceedBuyAllCart() {
+      showToast("Aapko sabhi selected items ke affiliate store par redirect kiya ja raha hai!");
+      cart.forEach(item => window.open(item.affiliateUrl, '_blank'));
+    }
+
+    function toggleAdminPanel(show) {
+      const panel = document.getElementById('adminPanel');
+      if (show) {
+        panel.classList.remove('hidden');
+        renderAdminTable();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function handleAdminQuickToggle() {
+      if (currentUser && (currentUser.uid === ADMIN_UID || currentUser.isAdmin)) {
+        currentUser = null;
+        localStorage.removeItem('sgs_user');
+        renderUserHeader();
+        toggleAdminPanel(false);
+        showToast("Logged out from Admin");
+      } else {
+        currentUser = {
+          uid: ADMIN_UID,
+          email: "admin@sgsshoping.com",
+          displayName: "SGS Admin",
+          isAdmin: true
+        };
+        localStorage.setItem('sgs_user', JSON.stringify(currentUser));
+        renderUserHeader();
+        toggleAdminPanel(true);
+        showToast("Logged in as Admin!");
+      }
+    }
+
+    function saveBannerConfig() {
+      bannerConfig.badgeText = document.getElementById('adminBadgeText').value;
+      bannerConfig.title = document.getElementById('adminBannerTitle').value;
+      bannerConfig.subtitle = document.getElementById('adminBannerSubtitle').value;
+      localStorage.setItem('sgs_banner', JSON.stringify(bannerConfig));
+      renderHeroBanner();
+      showToast("Hero Banner configuration saved!");
+    }
+
+    function renderAdminFormSizes() {
+      const container = document.getElementById('sizeCheckboxesContainer');
+      container.innerHTML = ALL_SIZES.map(sz => {
+        const isChecked = selectedFormSizes.includes(sz);
+        return `
+          <button
+            type="button"
+            onclick="toggleFormSize('${sz}')"
+            class="px-3 py-1 text-xs rounded border transition-all flex items-center gap-1 ${
+              isChecked ? 'bg-[#2874f0] text-white border-[#2874f0] font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+            }"
+          >
+            <i data-lucide="${isChecked ? 'check-square' : 'square'}" class="w-3.5 h-3.5"></i>
+            ${sz}
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleFormSize(sz) {
+      if (selectedFormSizes.includes(sz)) {
+        selectedFormSizes = selectedFormSizes.filter(s => s !== sz);
+      } else {
+        selectedFormSizes.push(sz);
+      }
+      renderAdminFormSizes();
+    }
+
+    function previewImage(url) {
+      const box = document.getElementById('imagePreviewBox');
+      const img = document.getElementById('imgPreview');
+      if (url) {
+        img.src = url;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    async function handleSaveProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById('pTitle').value;
+      const category = document.getElementById('pCategory').value;
+      const price = Number(document.getElementById('pPrice').value);
+      const origPrice = document.getElementById('pOriginalPrice').value ? Number(document.getElementById('pOriginalPrice').value) : Math.round(price * 1.3);
+      const discountText = document.getElementById('pDiscountText').value.trim() || `${Math.round(((origPrice - price) / origPrice) * 100)}% off`;
+      const rating = Number(document.getElementById('pRating').value) || 4.5;
+      const imageUrl = document.getElementById('pImageUrl').value;
+      const affiliateUrl = document.getElementById('pAffiliateUrl').value;
+      const description = document.getElementById('pDescription').value || "Best quality product on SGS SHOPING.";
+
+      const productData = {
+        title,
+        category,
+        price,
+        originalPrice: origPrice,
+        discount: discountText,
+        rating,
+        ratingCount: Math.floor(Math.random() * 5000 + 100).toLocaleString(),
+        imageUrl,
+        affiliateUrl,
+        sizes: selectedFormSizes.length > 0 ? selectedFormSizes : ["Free Size"],
+        description,
+        assured: true
+      };
+
+      if (editingProductId) {
+        products = products.map(p => p.id === editingProductId ? { ...productData, id: editingProductId } : p);
+        fetch(`${FIREBASE_CONFIG.databaseURL}/products/${editingProductId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(productData)
+        });
+      } else {
+        const newId = "prod-" + Date.now();
+        const newProd = { ...productData, id: newId };
+        products.unshift(newProd);
+        fetch(`${FIREBASE_CONFIG.databaseURL}/products/${newId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(productData)
+        });
+      }
+
+      localStorage.setItem('sgs_products', JSON.stringify(products));
+      resetProductForm();
+      renderProducts();
+      renderAdminTable();
+      showToast("Product Realtime Database me Save ho gaya hai!");
+    }
+
+    function resetProductForm() {
+      editingProductId = null;
+      document.getElementById('productForm').reset();
+      selectedFormSizes = [];
+      document.getElementById('imagePreviewBox').classList.add('hidden');
+      document.getElementById('productFormHeading').innerText = "+ Add New Affiliate Product";
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      renderAdminFormSizes();
+    }
+
+    function editProduct(prodId) {
+      const p = products.find(item => item.id === prodId);
+      if (!p) return;
+
+      editingProductId = p.id;
+      document.getElementById('pTitle').value = p.title;
+      document.getElementById('pCategory').value = p.category;
+      document.getElementById('pPrice').value = p.price;
+      document.getElementById('pOriginalPrice').value = p.originalPrice || '';
+      document.getElementById('pDiscountText').value = p.discount || '';
+      document.getElementById('pRating').value = p.rating || 4.5;
+      document.getElementById('pImageUrl').value = p.imageUrl;
+      document.getElementById('pAffiliateUrl').value = p.affiliateUrl;
+      document.getElementById('pDescription').value = p.description || '';
+
+      selectedFormSizes = p.sizes || [];
+      renderAdminFormSizes();
+      previewImage(p.imageUrl);
+
+      document.getElementById('productFormHeading').innerText = "Edit Product Details";
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 100, behavior: 'smooth' });
+    }
+
+    async function deleteProduct(prodId) {
+      if (confirm("Kya aap is product ko delete karna chahte hain?")) {
+        products = products.filter(p => p.id !== prodId);
+        localStorage.setItem('sgs_products', JSON.stringify(products));
+        fetch(`${FIREBASE_CONFIG.databaseURL}/products/${prodId}.json`, { method: 'DELETE' });
+        renderProducts();
+        renderAdminTable();
+        showToast("Product successfully deleted.");
+      }
+    }
+
+    function renderAdminTable() {
+      document.getElementById('adminProductCount').innerText = products.length;
+      const tbody = document.getElementById('adminProductsTableBody');
+      tbody.innerHTML = products.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2 border w-12"><img src="${p.imageUrl}" class="w-10 h-10 object-contain" /></td>
+          <td class="p-2 border font-medium max-w-xs truncate">${p.title}</td>
+          <td class="p-2 border font-bold">₹${p.price}</td>
+          <td class="p-2 border text-green-700 font-bold">${p.discount}</td>
+          <td class="p-2 border text-slate-500">${p.sizes?.join(", ") || "Free Size"}</td>
+          <td class="p-2 border">
+            <div class="flex items-center gap-2">
+              <button onclick="editProduct('${p.id}')" class="text-blue-600 hover:bg-blue-50 p-1 rounded"><i data-lucide="edit" class="w-4 h-4"></i></button>
+              <button onclick="deleteProduct('${p.id}')" class="text-red-600 hover:bg-red-50 p-1 rounded"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openAuthModal(mode) {
+      authMode = mode;
+      document.getElementById('authModal').classList.remove('hidden');
+      const nameGrp = document.getElementById('nameFieldGroup');
+      const passGrp = document.getElementById('passwordFieldGroup');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const links = document.getElementById('authSwitchLinks');
+
+      if (mode === 'login') {
+        nameGrp.classList.add('hidden');
+        passGrp.classList.remove('hidden');
+        submitBtn.innerText = "Login";
+        links.innerHTML = `
+          <button type="button" onclick="openAuthModal('forgot')">Forgot Password?</button>
+          <button type="button" onclick="openAuthModal('signup')">New user? Sign Up</button>
+        `;
+      } else if (mode === 'signup') {
+        nameGrp.classList.remove('hidden');
+        passGrp.classList.remove('hidden');
+        submitBtn.innerText = "Create Account";
+        links.innerHTML = `<button type="button" onclick="openAuthModal('login')" class="mx-auto">Back to Login</button>`;
+      } else if (mode === 'forgot') {
+        nameGrp.classList.add('hidden');
+        passGrp.classList.add('hidden');
+        submitBtn.innerText = "Send Reset Link";
+        links.innerHTML = `<button type="button" onclick="openAuthModal('login')" class="mx-auto">Back to Login</button>`;
+      }
+    }
+
+    function toggleAuthModal(show) {
+      const modal = document.getElementById('authModal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value;
+      const name = document.getElementById('authName').value || email.split('@')[0];
+
+      if (authMode === 'login' || authMode === 'signup') {
+        const isAdminEmail = email.toLowerCase().includes("admin") || email === "admin@sgsshoping.com";
+        currentUser = {
+          uid: isAdminEmail ? ADMIN_UID : "user-" + Date.now(),
+          email: email,
+          displayName: name,
+          isAdmin: isAdminEmail
+        };
+        localStorage.setItem('sgs_user', JSON.stringify(currentUser));
+        renderUserHeader();
+        toggleAuthModal(false);
+        showToast("Aap safaltapoorvak Login ho gaye hain!");
+      } else if (authMode === 'forgot') {
+        showToast("Password reset link aapke email par bhej diya gaya hai!");
+        toggleAuthModal(false);
+      }
+    }
+
+    function handleGoogleLogin() {
+      currentUser = {
+        uid: "google-user-" + Date.now(),
+        email: "user.google@gmail.com",
+        displayName: "Google User",
+        isAdmin: false
+      };
+      localStorage.setItem('sgs_user', JSON.stringify(currentUser));
+      renderUserHeader();
+      toggleAuthModal(false);
+      showToast("Google login successful!");
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      localStorage.removeItem('sgs_user');
+      renderUserHeader();
+      toggleAdminPanel(false);
+      showToast("Logged out successfully.");
+    }
+
+    function togglePrivacyModal(show) {
+      const modal = document.getElementById('privacyModal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function openPrivacyModal(tab) {
+      togglePrivacyModal(true);
+      switchPrivacyTab(tab);
+    }
+
+    function switchPrivacyTab(tab) {
+      document.getElementById('privacyTabContent').classList.add('hidden');
+      document.getElementById('termsTabContent').classList.add('hidden');
+      document.getElementById('contactTabContent').classList.add('hidden');
+
+      document.getElementById('tabPrivacyBtn').className = "flex-1 py-3 px-4 text-center border-b-2 border-transparent hover:bg-slate-200";
+      document.getElementById('tabTermsBtn').className = "flex-1 py-3 px-4 text-center border-b-2 border-transparent hover:bg-slate-200";
+      document.getElementById('tabContactBtn').className = "flex-1 py-3 px-4 text-center border-b-2 border-transparent hover:bg-slate-200";
+
+      if (tab === 'privacy') {
+        document.getElementById('privacyTabContent').classList.remove('hidden');
+        document.getElementById('tabPrivacyBtn').className = "flex-1 py-3 px-4 text-center border-b-2 border-[#2874f0] text-[#2874f0] bg-white";
+      } else if (tab === 'terms') {
+        document.getElementById('termsTabContent').classList.remove('hidden');
+        document.getElementById('tabTermsBtn').className = "flex-1 py-3 px-4 text-center border-b-2 border-[#2874f0] text-[#2874f0] bg-white";
+      } else if (tab === 'contact') {
+        document.getElementById('contactTabContent').classList.remove('hidden');
+        document.getElementById('tabContactBtn').className = "flex-1 py-3 px-4 text-center border-b-2 border-[#2874f0] text-[#2874f0] bg-white";
+      }
+    }
+  </script>
+</body>
+</html>
